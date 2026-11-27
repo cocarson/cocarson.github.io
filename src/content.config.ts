@@ -22,6 +22,9 @@ const blog = defineCollection({
       // Thumbnail strip on the index for photo posts.
       thumbs: z.array(image()).optional(),
       photoCount: z.number().optional(),
+      // What happened since the previous post, shown in the gap marker on the index
+      // when this post comes after a long break.
+      gapNote: z.string().optional(),
     }),
 });
 

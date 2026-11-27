@@ -36,6 +36,7 @@ function gapBefore(i: number): string | null {
       <ol class="posts">
         {posts.map((post, i) => {
           const gap = gapBefore(i);
+          const gapNote = posts[i - 1]?.data.gapNote;
           const thumbs = post.data.thumbs ?? [];
           const more = (post.data.photoCount ?? thumbs.length) - thumbs.length;
           return (
@@ -43,7 +44,7 @@ function gapBefore(i: number): string | null {
             {gap && (
               <li class="gap">
                 <span class="gap__line" aria-hidden="true"></span>
-                <span class="gap__label">{gap} of “I should really post something”</span>
+                <span class="gap__label">{gapNote ? `${gap}: ${gapNote}` : `${gap} of “I should really post something”`}</span>
               </li>
             )}
             <li>

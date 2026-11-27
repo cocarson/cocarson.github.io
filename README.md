@@ -30,6 +30,7 @@ coverAlt: Describe it
 thumbs:                # optional: thumbnail strip on the index (up to 4)
   - ./images/a.jpg
 photoCount: 14         # optional: "14 photos" on the post and index
+gapNote: Moved, etc.   # optional: what happened since the last post, shown on the index after a gap of a year or more
 ---
 ```
 
