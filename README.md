@@ -33,6 +33,8 @@ photoCount: 14         # optional: "14 photos" on the post and index
 ---
 ```
 
+Footnotes use Markdown footnote syntax: `text[^1]` in the post, and `[^1]: The note.` at the bottom.
+
 ### Photo layouts (MDX)
 
 Import the layouts and images at the top of `index.mdx`:
@@ -49,7 +51,7 @@ import b from './images/b.jpg';
 
 | Layout | Use |
 | --- | --- |
-| `<Figure src={a} alt="…" caption="…" />` | One photo at text width. `size="wide"`, `size="page"` (panorama) or `size="bleed"` (edge to edge) for bigger. |
+| `<Figure src={a} alt="…" caption="…" />` | One photo at text width. `size="wide"`, `size="page"` (panorama) or `size="bleed"` (edge to edge) for bigger. Add `framed` for a thin border around screenshots. |
 | `<Pair images={[{ src: a, alt: '…' }, { src: b, alt: '…' }]} caption="…" />` | Two side by side, cropped 4:5. Change with `aspect="3 / 2"`. |
 | `<Row images={[…three…]} />` | Three in a row, cropped square. |
 | `<Mosaic images={[large, small, small]} />` | One large photo, two small ones stacked beside it. |

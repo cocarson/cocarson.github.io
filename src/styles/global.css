@@ -175,6 +175,7 @@ body { overflow-x: clip; }
   line-height: 1.5;
   color: var(--muted);
 }
+.gallery--framed img { border: 1px solid var(--rule); }
 .prose > .gallery--text { max-width: var(--measure); }
 .prose > .gallery--wide { max-width: 960px; }
 .prose > .gallery--page { max-width: none; }
@@ -220,3 +221,37 @@ body { overflow-x: clip; }
   .prose > .gallery--page { margin-left: calc(-1 * var(--page-x)); margin-right: calc(-1 * var(--page-x)); }
   .gallery--page figcaption { padding: 0 var(--page-x); }
 }
+
+/* ---------- Footnotes ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.prose sup { line-height: 0; }
+.prose sup a {
+  font-family: var(--mono);
+  font-size: 0.75em;
+  text-decoration: none;
+  padding: 0 2px;
+}
+.prose > .footnotes {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 2px solid var(--rule);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.footnotes ol { margin: 0; padding-left: 24px; }
+.footnotes li + li { margin-top: 12px; }
+.footnotes li::marker { font-family: var(--mono); }
+.footnotes p { margin: 0; display: inline; }
+.data-footnote-backref, .footnotes a[data-footnote-backref] { text-decoration: none; margin-left: 6px; }

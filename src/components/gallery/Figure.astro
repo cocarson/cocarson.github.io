@@ -15,8 +15,10 @@ interface Props {
   caption?: string;
   size?: 'text' | 'wide' | 'page' | 'bleed';
   eager?: boolean;
+  /** Thin border, for screenshots with a white background. */
+  framed?: boolean;
 }
-const { src, alt, caption, size = 'text', eager } = Astro.props;
+const { src, alt, caption, size = 'text', eager, framed = false } = Astro.props;
 const sizes = {
   text: '(max-width: 760px) 100vw, 680px',
   wide: '(max-width: 1040px) 100vw, 960px',
@@ -25,7 +27,7 @@ const sizes = {
 }[size];
 ---
 
-<figure class:list={['gallery', `gallery--${size}`]}>
+<figure class:list={['gallery', `gallery--${size}`, { 'gallery--framed': framed }]}>
   <Img src={src} alt={alt} sizes={sizes} eager={eager} />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
