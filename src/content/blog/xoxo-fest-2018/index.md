@@ -1,7 +1,7 @@
 ---
 title: 'XOXO Fest 2018'
 date: 2018-10-01
-summary: 'A long weekend at XOXO in Portland, and what it taught me about making things on the internet.'
+summary: 'A weekend in Portland learning that making mistakes on the internet is okay, albeit still terrifying.'
 ---
 
 “Excuse me, would you mind opening the window?” The woman sitting next to me on the plane asked, gesturing towards the window which had remained closed since the plane began taxiing back in Denver.

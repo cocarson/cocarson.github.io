@@ -1,7 +1,7 @@
 ---
 title: 'The Refugee Coding Class'
 date: 2019-04-20
-summary: 'Ten weeks teaching web development to refugees in Clarkston, Georgia.'
+summary: 'Ten weeks helping refugees in Clarkston build their own websites. It reminded me how powerful and magical the web is.'
 cover: './images/refcode-grad.jpg'
 coverAlt: 'RefCode students on graduation night'
 ---

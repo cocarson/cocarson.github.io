@@ -1,7 +1,7 @@
 ---
 title: 'My First Service Worker 🤖'
 date: 2019-03-25
-summary: 'Writing a small service worker that lets a site load offline.'
+summary: 'I was always put off by the name. Turns out a service worker is just a script that intercepts network requests.'
 tags: ['service workers', 'web', 'javascript']
 ---
 
