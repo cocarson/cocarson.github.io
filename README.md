@@ -35,6 +35,8 @@ photoCount: 14         # optional: "14 photos" on the post and index
 
 Footnotes use Markdown footnote syntax: `text[^1]` in the post, and `[^1]: The note.` at the bottom.
 
+A closing note (who wrote or edited the post) goes in `<AuthorNote>…</AuthorNote>` in an `.mdx` post, after `import AuthorNote from '../../../components/AuthorNote.astro';`.
+
 ### Photo layouts (MDX)
 
 Import the layouts and images at the top of `index.mdx`:

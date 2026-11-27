@@ -1,0 +1,24 @@
+---
+// A quiet closing note for a post, e.g. who wrote or edited it.
+---
+
+<aside class="author-note">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="body"><slot /></div>
+</aside>
+
+<style>
+  .author-note {
+    margin-top: 64px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .body {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .body :global(p) { margin: 0; }
+  .body :global(p + p) { margin-top: 12px; }
+</style>

@@ -5,6 +5,7 @@ summary: 'Why I’m putting this site back up after seven years, and why it look
 ---
 
 import Figure from '../../../components/gallery/Figure.astro';
+import AuthorNote from '../../../components/AuthorNote.astro';
 import site2016 from './images/carsoncovell-2016.png';
 
 It’s been a while since I put any effort or thought into my website. Why should I? For the past 10 or so years, I was quite settled professionally in my role at Mailchimp. Building a site is (or was) time consuming and not something I was too keen on sinking a lot of time into.
@@ -63,7 +64,11 @@ I handed the screenshots to Claude, and it was coded in about three minutes. I r
 
 <Figure src={site2016} alt="The 2016 version of carsoncovell.com: a big monospace name, an About section, a row of links, and a black and white portrait fading into the white page." caption="Screenshot from web.archive.org, circa March 2016" size="wide" framed />
 
-> This post was written entirely by its author, Carson Covell. Thank you to my wife Kelsey for reading the drafts and editing. AI tools were used to aid in research and analysis of the stated facts as well as to write the underlying code that runs the website.
+<AuthorNote>
+
+This post was written entirely by its author, Carson Covell. Thank you to my wife Kelsey for reading the drafts and editing. AI tools were used to aid in research and analysis of the stated facts as well as to write the underlying code that runs the website.
+
+</AuthorNote>
 
 [^1]: I asked Claude to run an analysis on all of the public data on Bending Spoons past acquisitions to inform this timeline.
 
