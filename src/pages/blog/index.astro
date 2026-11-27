@@ -15,13 +15,11 @@ function gapBefore(i: number): string | null {
   const older = posts[i]?.data.date;
   if (!newer || !older) return null;
   if ((newer.valueOf() - older.valueOf()) / 86_400_000 < GAP_DAYS) return null;
-  let months =
-    (newer.getUTCFullYear() - older.getUTCFullYear()) * 12 + newer.getUTCMonth() - older.getUTCMonth();
-  if (newer.getUTCDate() < older.getUTCDate()) months--;
-  const y = Math.floor(months / 12);
-  const m = months % 12;
-  const part = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  return [y && part(y, 'year'), m && part(m, 'month')].filter(Boolean).join(', ');
+  let years = newer.getUTCFullYear() - older.getUTCFullYear();
+  const md = (d: Date) => d.getUTCMonth() * 100 + d.getUTCDate();
+  if (md(newer) < md(older)) years--;
+  years = Math.max(years, 1);
+  return `${years} year${years === 1 ? '' : 's'}`;
 }
 ---
 
@@ -44,7 +42,7 @@ function gapBefore(i: number): string | null {
             {gap && (
               <li class="gap">
                 <span class="gap__line" aria-hidden="true"></span>
-                <span class="gap__label">{gapNote ? `${gap}: ${gapNote}` : `${gap} of “I should really post something”`}</span>
+                <span class="gap__label">{gapNote ? `${gap}… ${gapNote}` : `${gap} of “I should really post something”`}</span>
               </li>
             )}
             <li>
