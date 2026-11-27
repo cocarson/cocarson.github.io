@@ -1,0 +1,18 @@
+---
+import type { ImageMetadata } from 'astro';
+import Img from './Img.astro';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+  caption?: string;
+  aspect?: string;
+}
+const { images, caption, aspect = '1 / 1' } = Astro.props;
+---
+
+<figure class="gallery gallery--wide">
+  <div class="grid grid--3" style={`--aspect: ${aspect}`}>
+    {images.map((i) => <Img src={i.src} alt={i.alt} sizes="(max-width: 600px) 100vw, 320px" />)}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

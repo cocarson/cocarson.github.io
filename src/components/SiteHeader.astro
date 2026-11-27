@@ -1,0 +1,35 @@
+---
+interface Props { current?: 'about' | 'blog' }
+const { current } = Astro.props;
+---
+
+<header class="site-header">
+  <a class="home-link" href="/">Carson Covell</a>
+  <nav aria-label="Site">
+    <a href="/" aria-current={current === 'about' ? 'page' : undefined}>About</a>
+    <a href="/blog" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    padding: 40px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 32px;
+    font-family: var(--mono);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .home-link { color: var(--ink); text-decoration: none; font-size: 20px; padding: 12px 0; }
+  nav { display: flex; column-gap: 32px; font-size: 16px; }
+  nav a { padding: 12px 0; }
+  nav a[aria-current='page'] { color: var(--ink); text-decoration: none; }
+  @media (max-width: 600px) {
+    .site-header { padding: 24px 0; }
+    .home-link { font-size: 17px; }
+    nav { column-gap: 24px; font-size: 15px; }
+  }
+</style>

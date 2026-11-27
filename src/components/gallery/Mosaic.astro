@@ -1,0 +1,21 @@
+---
+// One large photo with two smaller ones stacked beside it.
+import type { ImageMetadata } from 'astro';
+import Img from './Img.astro';
+
+interface Props {
+  images: [{ src: ImageMetadata; alt: string }, { src: ImageMetadata; alt: string }, { src: ImageMetadata; alt: string }];
+  caption?: string;
+}
+const { images, caption } = Astro.props;
+const [large, a, b] = images;
+---
+
+<figure class="gallery gallery--wide">
+  <div class="mosaic">
+    <Img class="mosaic__large" src={large.src} alt={large.alt} sizes="(max-width: 600px) 100vw, 640px" />
+    <Img src={a.src} alt={a.alt} sizes="(max-width: 600px) 50vw, 320px" />
+    <Img src={b.src} alt={b.alt} sizes="(max-width: 600px) 50vw, 320px" />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

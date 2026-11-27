@@ -1,0 +1,198 @@
+/* iA Writer type system: Mono for the name, labels and links; Quattro for reading. */
+@font-face { font-family: 'iA Writer Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/iAWriterMonoS-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'iA Writer Mono'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/iAWriterMonoS-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'iA Writer Quattro'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/iAWriterQuattroS-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'iA Writer Quattro'; font-weight: 400; font-style: italic; font-display: swap; src: url('/fonts/iAWriterQuattroS-Italic.woff2') format('woff2'); }
+@font-face { font-family: 'iA Writer Quattro'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/iAWriterQuattroS-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'iA Writer Quattro'; font-weight: 700; font-style: italic; font-display: swap; src: url('/fonts/iAWriterQuattroS-BoldItalic.woff2') format('woff2'); }
+
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --text: #3a3a3a;
+  --muted: #6b6b6b;
+  --rule: #c8c8c8;
+  --link: #1f5fd0;
+  --code-bg: #f3f3f3;
+
+  --mono: 'iA Writer Mono', ui-monospace, Menlo, monospace;
+  --sans: 'iA Writer Quattro', 'iA Writer Mono', ui-monospace, Menlo, monospace;
+
+  --page-x: clamp(24px, 8.9vw, 128px);
+  --page-y: clamp(48px, 8.4vw, 120px);
+  --measure: 680px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 20px;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--link); text-underline-offset: 4px; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--page-x);
+}
+
+.rule {
+  width: 140px;
+  height: 2px;
+  background: var(--rule);
+  border: 0;
+  margin: 0;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 48px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.link-row a { padding: 12px 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .rule { width: 96px; }
+  .label { font-size: 18px; }
+  .link-row { column-gap: 24px; font-size: 17px; }
+}
+
+/* ---------- Post body ---------- */
+
+body { overflow-x: clip; }
+
+.prose > * { max-width: var(--measure); margin: 0; }
+.prose > * + * { margin-top: 28px; }
+.prose h2, .prose h3 {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-top: 56px;
+}
+.prose h2 { font-size: 26px; }
+.prose h3 { font-size: 21px; }
+.prose h2 + *, .prose h3 + * { margin-top: 16px; }
+.prose ul, .prose ol { padding-left: 28px; }
+.prose ul { list-style-type: '–  '; }
+.prose li + li { margin-top: 4px; }
+.prose li > ul, .prose li > ol { margin-top: 4px; }
+.prose blockquote {
+  max-width: 620px;
+  padding-left: 60px;
+  font-style: italic;
+  color: var(--ink);
+}
+.prose hr {
+  width: 140px;
+  height: 2px;
+  border: 0;
+  background: var(--rule);
+  margin-top: 56px;
+  margin-bottom: 56px;
+}
+.prose :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+}
+.prose pre {
+  padding: 24px 28px;
+  background: var(--code-bg) !important;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+.prose pre code { font-family: inherit; }
+.prose img { max-width: 100%; height: auto; display: block; }
+
+/* ---------- Photo layouts ---------- */
+
+.prose > .gallery { margin-top: 56px; margin-bottom: 28px; }
+.prose > .gallery + .gallery { margin-top: 32px; }
+.gallery { display: flex; flex-direction: column; gap: 12px; }
+.gallery img { width: 100%; height: auto; display: block; }
+.gallery figcaption,
+.caption {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.prose > .gallery--text { max-width: var(--measure); }
+.prose > .gallery--wide { max-width: 960px; }
+.prose > .gallery--page { max-width: none; }
+.prose > .gallery--bleed {
+  max-width: none;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.gallery--bleed figcaption { padding: 0 var(--page-x); }
+
+.grid { display: grid; gap: 16px; }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid img { aspect-ratio: var(--aspect); object-fit: cover; height: 100%; }
+
+.mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+}
+.mosaic img { height: 100%; object-fit: cover; }
+.mosaic .mosaic__large { grid-row: 1 / span 2; aspect-ratio: 3 / 2; }
+
+.sheet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sheet img { aspect-ratio: 3 / 2; object-fit: cover; }
+.sheet a { display: block; }
+.sheet a:hover img { opacity: 0.85; }
+
+@media (max-width: 600px) {
+  .prose > * + * { margin-top: 22px; }
+  .prose h2 { font-size: 22px; margin-top: 44px; }
+  .prose h3 { font-size: 19px; }
+  .prose blockquote { padding-left: 24px; }
+  .prose pre { padding: 18px var(--page-x); font-size: 14px; margin-left: calc(-1 * var(--page-x)); margin-right: calc(-1 * var(--page-x)); }
+  .grid { gap: 8px; }
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--3 > :last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 8px; }
+  .mosaic .mosaic__large { grid-column: 1 / -1; grid-row: auto; }
+  .mosaic img:not(.mosaic__large) { aspect-ratio: 1 / 1; }
+  .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .prose > .gallery--page { margin-left: calc(-1 * var(--page-x)); margin-right: calc(-1 * var(--page-x)); }
+  .gallery--page figcaption { padding: 0 var(--page-x); }
+}
