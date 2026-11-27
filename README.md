@@ -35,7 +35,7 @@ photoCount: 14         # optional: "14 photos" on the post and index
 
 Footnotes use Markdown footnote syntax: `text[^1]` in the post, and `[^1]: The note.` at the bottom.
 
-A closing note (who wrote or edited the post) goes in `<AuthorNote>…</AuthorNote>` in an `.mdx` post, after `import AuthorNote from '../../../components/AuthorNote.astro';`.
+An author's note (who wrote or edited the post) is a blockquote as the very last thing in the post, before any footnotes: `> This post was written by…`. It renders small and gray under a short rule. A blockquote anywhere else stays a normal quote.
 
 ### Photo layouts (MDX)
 
