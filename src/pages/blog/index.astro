@@ -43,7 +43,7 @@ function gapBefore(i: number): string | null {
             {gap && (
               <li class="gap">
                 <span class="gap__line" aria-hidden="true"></span>
-                <span class="gap__label">{gap} of quiet</span>
+                <span class="gap__label">{gap} of “I should really post something”</span>
               </li>
             )}
             <li>
@@ -113,13 +113,13 @@ function gapBefore(i: number): string | null {
   .gap__line {
     flex: 0 0 128px;
     align-self: stretch;
-    min-height: 128px;
-    background: radial-gradient(circle, var(--muted) 2px, transparent 2.5px) 6px 0 / 12px 16px repeat-y;
+    min-height: 48px;
+    background: radial-gradient(circle, var(--muted) 2px, transparent 2.5px) 6px 0 / 12px 12px repeat-y;
   }
   .gap__label { font-style: italic; }
   @media (max-width: 600px) {
     .gap { column-gap: 16px; }
-    .gap__line { flex-basis: 12px; min-height: 96px; background-position: 0 0; background-position-x: 0; }
+    .gap__line { flex-basis: 12px; min-height: 48px; background-position: 0 0; }
     main { padding: 32px 0 64px; gap: 40px; }
     .posts { gap: 40px; }
     time { flex-basis: 100%; padding-top: 0; font-size: 14px; }
