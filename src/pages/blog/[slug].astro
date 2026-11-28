@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import Figure from '../../components/gallery/Figure.astro';
 import { getPosts, postUrl, isoDate, type Post } from '../../lib/posts';
+import { person } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -16,10 +17,24 @@ export async function getStaticPaths() {
 
 const { post, older } = Astro.props;
 const { Content } = await render(post);
-const { title, date, summary, cover, coverAlt, photoCount } = post.data;
+const { title, date, summary, cover, coverAlt, photoCount, tags } = post.data;
+const url = new URL(postUrl(post), Astro.site).href;
+const image = `/og/blog/${post.id}.png`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: summary,
+  datePublished: date.toISOString(),
+  url,
+  mainEntityOfPage: url,
+  image: new URL(image, Astro.site).href,
+  author: person,
+  keywords: tags.length ? tags.join(', ') : undefined,
+};
 ---
 
-<Base title={title} description={summary}>
+<Base title={title} description={summary} image={image} imageAlt={`${title}, by Carson Covell`} article={{ published: date, tags }} jsonLd={jsonLd}>
   <div class="page shell">
     <SiteHeader />
     <main>
@@ -37,7 +52,7 @@ const { title, date, summary, cover, coverAlt, photoCount } = post.data;
       </article>
     </main>
     <footer class="post-foot">
-      <a href="/blog">← All posts</a>
+      <a href="/blog/">← All posts</a>
       {older && <a href={postUrl(older)}>Next: {older.data.title} →</a>}
     </footer>
   </div>

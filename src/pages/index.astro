@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../site';
+import { site, person } from '../site';
+
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: person };
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <main class="home">
     <div class="page">
       <section class="intro">

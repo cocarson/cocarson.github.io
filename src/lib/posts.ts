@@ -8,6 +8,7 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export const postUrl = (post: Post) => `/blog/${post.id}`;
+// Trailing slash: GitHub Pages serves each post as a folder, so this is the canonical form.
+export const postUrl = (post: Post) => `/blog/${post.id}/`;
 
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);

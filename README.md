@@ -60,6 +60,10 @@ import b from './images/b.jpg';
 | `<Mosaic images={[large, small, small]} />` | One large photo, two small ones stacked beside it. |
 | `<Sheet images={[…]} />` | Contact sheet grid; each frame links to the full-size photo. |
 
+## Sharing and search
+
+Every page gets a description, a canonical URL, Open Graph and Twitter card tags, and schema.org structured data (`src/layouts/Base.astro`). Share images are drawn at build time in iA Writer from each post's title, summary and date (`src/lib/og.ts`, served at `/og/…png`), so a new post gets one automatically. `sitemap-index.xml` and `robots.txt` are generated too.
+
 ## Deploy
 
 Pushing to `main` builds and deploys to GitHub Pages with `.github/workflows/deploy.yml`. `public/CNAME` keeps the custom domain.
