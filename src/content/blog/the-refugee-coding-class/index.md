@@ -1,9 +1,9 @@
 ---
-title: 'The Refugee Coding Class'
+title: "The Refugee Coding Class"
 date: 2019-04-20
-summary: 'Ten weeks helping refugees in Clarkston build their own websites. It reminded me how powerful and magical the web is.'
-cover: './images/refcode-grad.jpg'
-coverAlt: 'RefCode students on graduation night'
+summary: "Teaching a ten week course where refugees in Clarkston build their own websites from scratch."
+cover: "./images/refcode-grad.jpg"
+coverAlt: "RefCode students on graduation night"
 ---
 
 I look down towards my watch, it reads 5:55pm. Whew, I made it on time. I enter the room and am greeted by five smiling students. On their faces I see pride mixed with anxiety and excitement. Over the last ten weeks, they have worked many hours learning HTML, CSS and little JavaScript in order to build their own websites.

@@ -1,8 +1,8 @@
 ---
-title: 'My First Service Worker 🤖'
+title: "My First Service Worker 🤖"
 date: 2019-03-25
-summary: 'I was always put off by the name. Turns out a service worker is just a script that intercepts network requests.'
-tags: ['service workers', 'web', 'javascript']
+summary: "Learning a new technique for the web."
+tags: ["service workers", "web", "javascript"]
 ---
 
 ## Introduction
@@ -53,9 +53,9 @@ A webpage can register a service worker by calling the `navigator.serviceWorker.
 // script.js
 
 // first, check if the serviceWorker API is supported!
-if ('serviceWorker' in navigator) {
+if ("serviceWorker" in navigator) {
   // navigator.serviceWorker.register(pathToServiceWorker, options)
-  navigator.serviceWorker.register('sw.js', { scope: '/' })
+  navigator.serviceWorker.register("sw.js", { scope: "/" });
 }
 ```
 
@@ -64,13 +64,13 @@ Responding to each looks a little something like this:
 ```js
 // sw.js
 
-self.addEventListener('install', event => {
+self.addEventListener("install", (event) => {
   // handle event
-})
+});
 
-self.addEventListener('activate', event => {
+self.addEventListener("activate", (event) => {
   // handle event
-})
+});
 ```
 
 ### Handling Requests
@@ -80,9 +80,9 @@ After a service worker has been installed and activated it can begin processing 
 ```js
 // sw.js
 
-self.addEventListener('fetch', event => {
+self.addEventListener("fetch", (event) => {
   // handle event
-})
+});
 ```
 
 An empty event handler isn't too fun, time to add something to it! The below code will log all of the requests for a given web page. I've linked a Glitch project that can be used as a starting point if you want to follow along.
@@ -92,10 +92,10 @@ An empty event handler isn't too fun, time to add something to it! The below cod
 ```js
 // sw.js
 
-self.addEventListener('fetch', event => {
+self.addEventListener("fetch", (event) => {
   // log request url
-  console.log('logging!', event.request.url)
-})
+  console.log("logging!", event.request.url);
+});
 ```
 
 Service workers also have the ability to respond to the requests. Below is a service worker that accomplishes absolutely nothing. 🙃
@@ -103,9 +103,9 @@ Service workers also have the ability to respond to the requests. Below is a ser
 ```js
 // sw.js
 
-self.addEventListener('fetch', event => {
-  event.respondWith(fetch(event.request))
-})
+self.addEventListener("fetch", (event) => {
+  event.respondWith(fetch(event.request));
+});
 ```
 
 In this case, the [`event.respondWith()`](https://developer.mozilla.org/en-US/docs/Web/API/FetchEvent/respondWith) method is used to respond to the request. The method accepts a Promise to dictate how the service worker should respond to the request. The above example will use the `fetch` API to make the same request that the browser would have made if the service worker were not present.
@@ -118,14 +118,14 @@ If a webpage has some data or imagery that is needed by many pages it may be a g
 
 Service workers rely on the [`CacheStorage`](https://developer.mozilla.org/en-US/docs/Web/API/CacheStorage) API for caching requests. The Chrome developer tools even have a special area for viewing the items in "Cache Store".
 
-![Updated cache](./images/updated-cache.png 'View of Cache Storage in Dev Tools')
+![Updated cache](./images/updated-cache.png "View of Cache Storage in Dev Tools")
 
 ```js
 // sw.js
 
-self.addEventListener('fetch', event => {
-  caches.open('my-cache').then(cache => cache.add(event.request))
-})
+self.addEventListener("fetch", (event) => {
+  caches.open("my-cache").then((cache) => cache.add(event.request));
+});
 ```
 
 Note! `cache.add(request)` is shortcut for `cache.put(request, response)`.
@@ -143,31 +143,31 @@ So the data is being added to the cache, but never used afterward. In order to d
 // sw.js
 
 function findInCache(request) {
-  return caches.match(request).then(response => {
+  return caches.match(request).then((response) => {
     if (!response) {
-      throw new Error(`${request.url} not in cache`)
+      throw new Error(`${request.url} not in cache`);
     }
-    return response
-  })
+    return response;
+  });
 }
 
 function addToCache(request, response) {
   if (response.ok) {
-    const responseCopy = response.clone()
-    caches.open('my-cache').then(cache => cache.put(request, responseCopy))
+    const responseCopy = response.clone();
+    caches.open("my-cache").then((cache) => cache.put(request, responseCopy));
   }
-  return response
+  return response;
 }
 
-self.addEventListener('fetch', event => {
-  const { request } = event
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
   event.respondWith(
     findInCache(request)
-      .catch(error => fetch(request))
-      .then(response => addToCache(request, response))
-      .catch(error => console.log(error))
-  )
-})
+      .catch((error) => fetch(request))
+      .then((response) => addToCache(request, response))
+      .catch((error) => console.log(error))
+  );
+});
 ```
 
 Note! In `addToCache()` the `responseCopy` is created because a response can only be read once. If we read the value into the cache, then it will not be available to pass back to `event.respondWith()`.
@@ -208,37 +208,37 @@ function offlineResponse() {
     '<h1 styling="padding: 20px">Uh, oh! Looks like you are offline :(</h1>',
     {
       headers: {
-        'Content-Type': 'text/html',
+        "Content-Type": "text/html",
       },
     }
-  )
+  );
 }
 
-self.addEventListener('fetch', event => {
-  const { request } = event
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
 
   // if requesting a page load
-  if (request.mode === 'navigate') {
+  if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         // online -> fetch a fresh copy and update cache
-        .then(response => addToCache(request, response))
+        .then((response) => addToCache(request, response))
 
         // offline -> find in cache
-        .catch(error => findInCache(request))
+        .catch((error) => findInCache(request))
 
         // not in cache -> display offline message
-        .catch(error => offlineResponse())
-    )
+        .catch((error) => offlineResponse())
+    );
   } else {
     event.respondWith(
       findInCache(request)
-        .catch(error => fetch(request))
-        .then(response => addToCache(request, response))
-        .catch(error => console.log(error))
-    )
+        .catch((error) => fetch(request))
+        .then((response) => addToCache(request, response))
+        .catch((error) => console.log(error))
+    );
   }
-})
+});
 ```
 
 With this change, pages should always fetch the most up-to-date version when online and all other assets will be loaded from the cache when available.
