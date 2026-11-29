@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, person } from '../site';
+
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: person };
+---
+
+<Base jsonLd={jsonLd}>
+  <main class="home">
+    <div class="page">
+      <section class="intro">
+        <h1 class="name">{site.name}</h1>
+        <div class="about">
+          <div class="heading">
+            <h2 class="label">About</h2>
+            <div class="rule" aria-hidden="true"></div>
+          </div>
+          <div class="copy">
+            {site.about.map((p) => <p>{p}</p>)}
+          </div>
+          <nav class="link-row" aria-label="Elsewhere">
+            {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          </nav>
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .home {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+  .intro {
+    max-width: 720px;
+    padding: var(--page-y) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .name {
+    margin: 0;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(40px, 6.1vw, 88px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .about { display: flex; flex-direction: column; gap: 32px; }
+  .heading { display: flex; flex-direction: column; gap: 20px; }
+  .copy { display: flex; flex-direction: column; gap: 20px; }
+  .copy p { margin: 0; }
+
+  @media (max-width: 600px) {
+    .home { align-items: flex-start; }
+    .intro { padding-top: 64px; gap: 40px; }
+    .name { font-size: 42px; }
+    .about { gap: 24px; }
+    .heading { gap: 16px; }
+    .copy { gap: 16px; }
+  }
+</style>

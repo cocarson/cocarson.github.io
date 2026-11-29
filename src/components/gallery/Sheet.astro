@@ -1,0 +1,26 @@
+---
+// Contact sheet: a grid of small frames, each linking to the full-size photo.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Img from './Img.astro';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+  caption?: string;
+}
+const { images, caption } = Astro.props;
+const large = await Promise.all(
+  images.map((i) => getImage({ src: i.src, width: Math.min(2000, i.src.width), quality: 80 })),
+);
+---
+
+<figure class="gallery gallery--wide">
+  <div class="sheet">
+    {images.map((i, n) => (
+      <a href={large[n].src}>
+        <Img src={i.src} alt={i.alt} sizes="(max-width: 600px) 50vw, 240px" />
+      </a>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
