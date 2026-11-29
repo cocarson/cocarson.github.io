@@ -66,7 +66,7 @@ Every page gets a description, a canonical URL, Open Graph and Twitter card tags
 
 ## Deploy
 
-Pushing to `main` builds and deploys to GitHub Pages with `.github/workflows/deploy.yml`. `public/CNAME` keeps the custom domain.
+Pushing to `master` on `cocarson/cocarson.github.io` builds and deploys to GitHub Pages with `.github/workflows/deploy.yml`. `public/CNAME` keeps the custom domain.
 
 ## Fonts
 
