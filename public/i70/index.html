@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-70 closure outlook (experimental)</title>
+<meta name="description" content="Experimental estimate of the chance of an I-70 closure between Vail and Floyd Hill, Colorado, from the weather forecast.">
+<style>body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2430;background:#fbfbfc}main{max-width:720px;margin:0 auto;padding:32px 16px}</style>
+</head><body><main><h1>I-70 closure outlook</h1><p id="msg">Loading the latest outlook…</p>
+<noscript><p>This page needs JavaScript. Open the <a href="https://i70-predictions.carson-photo.workers.dev/">outlook directly</a>.</p></noscript></main>
+<script>
+// The page is built and refreshed hourly by a Cloudflare Worker (github.com/cocarson/i70-closure-predictor, site/).
+// This shell fetches it and shows it here, so the page lives in one place.
+(async () => {
+  const src = "https://i70-predictions.carson-photo.workers.dev/";
+  try {
+    const r = await fetch(src, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const html = (await r.text()).replaceAll('href="/predictions.json"', `href="${src}predictions.json"`);
+    document.open(); document.write(html); document.close();
+  } catch (e) {
+    document.getElementById("msg").innerHTML = `The outlook could not be loaded right now. Try the <a href="${src}">outlook directly</a>, and check <a href="https://www.cotrip.org">COtrip</a> for road conditions.`;
+  }
+})();
+</script></body></html>
