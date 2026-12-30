@@ -18,5 +18,10 @@
   } catch (e) {
     document.getElementById("msg").innerHTML = `The outlook could not be loaded right now. Try the <a href="${src}">outlook directly</a>, and check <a href="https://www.cotrip.org">COtrip</a> for road conditions.`;
   }
+  // Lookout page views (no cookies). Added last because document.open() above would drop it.
+  const lookout = document.createElement("script");
+  lookout.src = "https://lookout.carson-photo.workers.dev/s.js";
+  lookout.dataset.site = "carsoncovell.com";
+  document.head.append(lookout);
 })();
 </script></body></html>

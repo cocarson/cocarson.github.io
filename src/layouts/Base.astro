@@ -71,6 +71,9 @@ const imageUrl = new URL(image, Astro.site);
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Lookout: page views, no cookies -->
+    <script is:inline defer src="https://lookout.carson-photo.workers.dev/s.js" data-site="carsoncovell.com"></script>
   </head>
   <body>
     <slot />
