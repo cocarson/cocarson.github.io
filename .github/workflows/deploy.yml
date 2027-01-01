@@ -32,3 +32,31 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Separate, so that a problem with Lookout never marks the deploy as failed.
+  marker:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: Record the deploy in Lookout
+        env:
+          LOOKOUT_KEY: ${{ secrets.LOOKOUT_KEY }} # may only add change markers, to this site
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$LOOKOUT_KEY" ]; then
+            echo "::notice::No LOOKOUT_KEY secret, so this deploy was not recorded in Lookout."
+            exit 0
+          fi
+          # The label is the commit's first line, or the pull request's title below a merge commit's.
+          # The key goes through a pipe, to keep it off the command line.
+          jq --null-input --arg message "$MESSAGE" --arg sha "$GITHUB_SHA" \
+              --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA" '
+            [$message | splits("[\r\n]+") | gsub("\\p{C}"; "") | select(test("\\S"))]
+            | (if length > 1 and (.[0] | startswith("Merge pull request #")) then .[1] else .[0] end)
+            | {kind: "deploy", label: (. // "Deploy \($sha[:7])")[:200], $url, metadata: {commit: $sha}}
+          ' | curl --silent --show-error --fail --output /dev/null --max-time 60 \
+              --header @<(printf 'Authorization: Bearer %s\n' "$LOOKOUT_KEY") \
+              --header 'Content-Type: application/json' --data-binary @- \
+              https://lookout.carson-photo.workers.dev/api/v1/sites/carsoncovell/markers
