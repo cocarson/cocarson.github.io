@@ -33,7 +33,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Separate, so that a problem with Lookout never marks the deploy as failed.
+  # A problem with Lookout never fails the run.
   marker:
     needs: deploy
     runs-on: ubuntu-latest
@@ -41,6 +41,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Record the deploy in Lookout
+        continue-on-error: true
         env:
           LOOKOUT_KEY: ${{ secrets.LOOKOUT_KEY }} # may only add change markers, to this site
           MESSAGE: ${{ github.event.head_commit.message }}
@@ -53,7 +54,7 @@ jobs:
           # The key goes through a pipe, to keep it off the command line.
           jq --null-input --arg message "$MESSAGE" --arg sha "$GITHUB_SHA" \
               --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA" '
-            [$message | splits("[\r\n]+") | gsub("\\p{C}"; "") | select(test("\\S"))]
+            [$message | splits("[\r\n]+") | gsub("[\\p{C}\\p{Zl}\\p{Zp}]"; "") | select(test("\\S"))]
             | (if length > 1 and (.[0] | startswith("Merge pull request #")) then .[1] else .[0] end)
             | {kind: "deploy", label: (. // "Deploy \($sha[:7])")[:200], $url, metadata: {commit: $sha}}
           ' | curl --silent --show-error --fail --output /dev/null --max-time 60 \
