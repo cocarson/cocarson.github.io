@@ -25,6 +25,8 @@ const {
 const pageTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
+// The commit that GitHub Actions builds, so Lookout can compare versions of the site.
+const release = process.env.GITHUB_SHA?.slice(0, 7);
 ---
 
 <!doctype html>
@@ -72,8 +74,9 @@ const imageUrl = new URL(image, Astro.site);
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Lookout: page views, no cookies -->
-    <script is:inline defer src="https://lookout.carson-photo.workers.dev/s.js" data-site="carsoncovell.com"></script>
+    <!-- Lookout: page views and heatmaps (clicks and scroll depth), no cookies -->
+    <script is:inline defer src="https://lookout.carson-photo.workers.dev/s.js" data-site="carsoncovell.com" data-release={release}></script>
+    <script is:inline defer src="https://lookout.carson-photo.workers.dev/h.js"></script>
   </head>
   <body>
     <slot />

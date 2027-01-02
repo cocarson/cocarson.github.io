@@ -18,10 +18,13 @@
   } catch (e) {
     document.getElementById("msg").innerHTML = `The outlook could not be loaded right now. Try the <a href="${src}">outlook directly</a>, and check <a href="https://www.cotrip.org">COtrip</a> for road conditions.`;
   }
-  // Lookout page views (no cookies). Added last because document.open() above would drop it.
-  const lookout = document.createElement("script");
-  lookout.src = "https://lookout.carson-photo.workers.dev/s.js";
-  lookout.dataset.site = "carsoncovell.com";
-  document.head.append(lookout);
+  // Lookout page views and heatmaps (no cookies). Added last because document.open() above would drop them.
+  for (const file of ["s.js", "h.js"]) {
+    const script = document.createElement("script");
+    script.src = "https://lookout.carson-photo.workers.dev/" + file;
+    script.async = false; // h.js needs s.js to run first
+    if (file === "s.js") script.dataset.site = "carsoncovell.com";
+    document.head.append(script);
+  }
 })();
 </script></body></html>
